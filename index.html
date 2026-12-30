@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07131f">
+  <title>بنك اختبارات التربية | قسم تكنولوجيا التعليم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">T</span>
+      <span>
+        <b>EDU<span>TECH</span></b>
+        <small>منصة الاختبارات التعليمية</small>
+      </span>
+    </a>
+    <div class="top-meta">
+      <span class="live-dot"></span>
+      بنك أسئلة تفاعلي
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- الصفحة الرئيسية -->
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">
+          <span></span>
+          قسم تكنولوجيا التعليم · كلية التربية النوعية
+        </div>
+
+        <h1>اختبر <span>مستواك</span><br>واصنع تفوقك.</h1>
+
+        <p>
+          اختر الفصل الذي تريد اختباره، وأجب عن الأسئلة،
+          ثم راجع نتيجتك وتفاصيل إجاباتك.
+        </p>
+
+        <div class="hero-stats">
+          <div>
+            <strong id="totalQuestions">134</strong>
+            <small>سؤال متاح</small>
+          </div>
+          <div>
+            <strong>5</strong>
+            <small>فصول مستقلة</small>
+          </div>
+          <div>
+            <strong>∞</strong>
+            <small>محاولات تدريب</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">اختر اختبارك</span>
+          <h2>الفصول الدراسية</h2>
+        </div>
+        <span class="heading-line"></span>
+      </div>
+
+      <div id="chapterGrid" class="chapter-grid"></div>
+
+      <footer>
+        منصة تعليمية تفاعلية · قسم تكنولوجيا التعليم
+      </footer>
+    </section>
+
+    <!-- صفحة الامتحان -->
+    <section id="examScreen" class="screen">
+      <div class="exam-top">
+        <button class="back-btn" id="backHome">← الفصول</button>
+
+        <div class="exam-title">
+          <span class="eyebrow">اختبار مستقل</span>
+          <h2 id="examChapterTitle">الفصل الأول</h2>
+        </div>
+
+        <div class="exam-counter">
+          <b id="currentNumber">1</b>
+          <span>/</span>
+          <span id="questionTotal">30</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="exam-layout">
+
+        <aside class="question-sidebar">
+          <div class="side-label">خريطة الأسئلة</div>
+
+          <div id="questionNav" class="question-nav"></div>
+
+          <div class="side-legend">
+            <span><i class="answered-dot"></i> تمت الإجابة</span>
+            <span><i class="current-dot"></i> السؤال الحالي</span>
+          </div>
+
+          <button id="submitSide" class="submit-outline">
+            تسليم الاختبار
+          </button>
+        </aside>
+
+        <article class="question-panel">
+          <div class="question-meta">
+            <span id="questionType" class="type-pill">صح أم خطأ</span>
+            <span id="answeredCount">0 تمت الإجابة</span>
+          </div>
+
+          <div class="question-number">
+            السؤال <span id="questionIndexLabel">01</span>
+          </div>
+
+          <h3 id="questionText"></h3>
+
+          <div id="answerArea" class="answer-area"></div>
+
+          <div class="question-actions">
+            <button id="prevQuestion" class="secondary-btn">السابق</button>
+            <button id="nextQuestion" class="primary-btn">
+              التالي <span>←</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- صفحة النتيجة -->
+    <section id="resultScreen" class="screen">
+      <div class="result-header">
+        <span class="eyebrow">اكتمل الاختبار</span>
+        <h1>أحسنت، انتهيت!</h1>
+        <p id="resultSubtitle"></p>
+      </div>
+
+      <div class="result-card">
+        <div class="score-ring" id="scoreRing">
+          <div>
+            <strong id="scorePercent">0%</strong>
+            <small>النتيجة</small>
+          </div>
+        </div>
+
+        <div class="score-details">
+          <span class="eyebrow">ملخص الأداء</span>
+          <h2 id="scoreText">0 من 0</h2>
+          <p id="scoreMessage"></p>
+
+          <div class="result-stats">
+            <div>
+              <b id="correctCount">0</b>
+              <small>إجابة صحيحة</small>
+            </div>
+            <div>
+              <b id="wrongCount">0</b>
+              <small>إجابة خاطئة</small>
+            </div>
+            <div>
+              <b id="unansweredCount">0</b>
+              <small>دون إجابة</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="reviewBtn" class="primary-btn">مراجعة الإجابات</button>
+        <button id="retryBtn" class="secondary-btn">إعادة الاختبار</button>
+        <button id="resultHomeBtn" class="ghost-btn">العودة للفصول</button>
+      </div>
+
+      <div id="reviewList" class="review-list hidden"></div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تأكيد التسليم -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-icon">؟</div>
+      <h3>تسليم الاختبار؟</h3>
+      <p id="modalMessage">هل أنت متأكد من تسليم إجاباتك؟</p>
+
+      <div class="modal-actions">
+        <button id="cancelSubmit" class="secondary-btn">
+          مراجعة الإجابات
+        </button>
+        <button id="confirmSubmit" class="primary-btn">
+          تأكيد التسليم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
